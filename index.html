@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grace City Community | Find Hope, Faith & Family</title>
+    <meta name="description" content="Looking for a church where you truly belong? Join Grace City Community.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* --- CSS Variables & Reset --- */
+        :root {
+            --primary-navy: #1B2A4A;
+            --accent-gold: #D4AF37;
+            --bg-ivory: #FAFAF5;
+            --text-charcoal: #333333;
+            --dark-bg: #111111;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            color: var(--text-charcoal);
+            background-color: var(--bg-ivory);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            line-height: 1.3;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            display: inline-block;
+            padding: 16px 32px;
+            background-color: var(--accent-gold);
+            color: var(--primary-navy);
+            font-family: 'Lato', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: #c49b2c;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--accent-gold);
+            color: #ffffff;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--accent-gold);
+            color: var(--primary-navy);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            /* Solid fallback color */
+            background-color: var(--primary-navy); 
+            color: #ffffff;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        /* --- About Section --- */
+        .about {
+            padding: 100px 0;
+            background-color: var(--bg-ivory);
+        }
+
+        .about-grid {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        /* CSS Placeholder for Image */
+        .img-placeholder {
+            flex: 1;
+            min-height: 400px;
+            background-color: #d1d5db;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            font-weight: bold;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            color: var(--primary-navy);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        /* --- Mission Section --- */
+        .mission {
+            padding: 80px 0;
+            background-color: var(--primary-navy);
+            color: #ffffff;
+            text-align: center;
+        }
+
+        .mission h2 {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+        }
+
+        .mission > .container > p {
+            font-size: 1.1rem;
+            margin-bottom: 50px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            color: #ccc;
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .mission-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px 20px;
+            border-radius: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .mission-card i {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+        }
+
+        .mission-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .mission-card p {
+            color: #bbb;
+        }
+
+        /* --- Testimonials Section --- */
+        .testimonials {
+            padding: 100px 0;
+            background-color: #ffffff;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary-navy);
+            margin-bottom: 10px;
+        }
+
+        .section-header p {
+            color: #777;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: var(--bg-ivory);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .testimonial-card i {
+            color: var(--accent-gold);
+            font-size: 2rem;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-navy);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .author-info h4 {
+            font-family: 'Lato', sans-serif;
+            font-size: 1rem;
+            color: var(--primary-navy);
+        }
+
+        .author-info span {
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        /* --- Events Section --- */
+        .events {
+            padding: 80px 0;
+            background-color: #f4f4f0;
+        }
+
+        .event-card {
+            max-width: 700px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            text-align: center;
+            border-top: 5px solid var(--accent-gold);
+        }
+
+        .event-card h3 {
+            font-size: 2rem;
+            color: var(--primary-navy);
+            margin-bottom: 15px;
+        }
+
+        .event-meta {
+            color: var(--accent-gold);
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .event-card p {
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        /* --- Signup Section --- */
+        .signup {
+            padding: 100px 0;
+            background-color: #ffffff;
+        }
+
+        .signup-grid {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .signup-form-wrapper {
+            flex: 1;
+        }
+
+        .signup-form-wrapper h2 {
+            font-size: 2.5rem;
+            color: var(--primary-navy);
+            margin-bottom: 10px;
+        }
+
+        .signup-form-wrapper > p {
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: 'Lato', sans-serif;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        /* --- Donation Section --- */
+        .donation {
+            padding: 80px 0;
+            background-color: var(--primary-navy);
+            text-align: center;
+            color: #fff;
+            position: relative;
+        }
+
+        .donation::before {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-gold);
+            margin: 0 auto 30px auto;
+        }
+
+        .donation h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .donation p {
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+            color: #ccc;
+            font-size: 1.1rem;
+        }
+
+        /* --- Final CTA Section --- */
+        .final-cta {
+            position: relative;
+            padding: 120px 0;
+            text-align: center;
+            color: #fff;
+            /* Removed external image, using solid CSS gradient */
+            background: linear-gradient(135deg, #2c3e50 0%, #1B2A4A 100%);
+        }
+
+        .final-cta h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .final-cta p {
+            font-size: 1.25rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        /* --- Footer --- */
+        .footer {
+            background-color: var(--dark-bg);
+            color: #aaa;
+            padding: 60px 0 30px;
+            text-align: center;
+        }
+
+        .footer-links {
+            margin-bottom: 30px;
+        }
+
+        .footer-links a {
+            margin: 0 15px;
+            font-size: 1.5rem;
+            color: #fff;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .footer-info p {
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+        }
+
+        .footer-legal {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        /* --- Mobile Responsiveness --- */
+        @media (max-width: 992px) {
+            .about-grid, .signup-grid {
+                flex-direction: column;
+            }
+            .mission-grid, .testimonial-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .hero h1 { font-size: 2.8rem; }
+        }
+
+        @media (max-width: 768px) {
+            .mission-grid, .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1.1rem; }
+            .section-header h2, .about-text h2, .mission h2, .signup-form-wrapper h2, .donation h2, .final-cta h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <header class="hero" id="home">
+        <div class="hero-content">
+            <h1>You Don’t Have to Walk This Journey Alone.</h1>
+            <p>Find your purpose, experience genuine community, and discover the hope that transforms lives. Welcome to Grace City Community.</p>
+            <a href="#signup" class="btn">Get Connected Now</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- About Section -->
+        <section class="about">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="img-placeholder">[Image: Pastor with Family]</div>
+                    <div class="about-text">
+                        <h2>A Place Where You Belong</h2>
+                        <p>At Grace City Community, we believe that church isn’t a building—it’s a family. Whether you’ve been walking with God for decades or you’re just starting to ask questions, you are welcome here.</p>
+                        <p>We drop the masks, drop the judgment, and dive deep into the love that God has for every single one of us.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission Section -->
+        <section class="mission">
+            <div class="container">
+                <h2>Our Mission: Reach, Restore, Reproduce</h2>
+                <p>We exist to reach the lost, restore the broken, and reproduce leaders who will impact our city and the world.</p>
+                <div class="mission-grid">
+                    <div class="mission-card">
+                        <i class="fas fa-hands-helping"></i>
+                        <h3>Reach</h3>
+                        <p>Sharing the love of Christ through local outreach and global missions.</p>
+                    </div>
+                    <div class="mission-card">
+                        <i class="fas fa-heart"></i>
+                        <h3>Restore</h3>
+                        <p>Healing hearts and minds through authentic community and biblical counseling.</p>
+                    </div>
+                    <div class="mission-card">
+                        <i class="fas fa-seedling"></i>
+                        <h3>Reproduce</h3>
+                        <p>Equipping the next generation to live out their God-given purpose.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Real Stories. Real Transformation.</h2>
+                </div>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <i class="fas fa-quote-left"></i>
+                        <p>"After my divorce, I felt completely invisible. Grace City didn't just welcome me; they wrapped their arms around me and helped me find my footing again."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">SM</div>
+                            <div class="author-info">
+                                <h4>Sarah M.</h4>
+                                <span>Member since 2021</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <i class="fas fa-quote-left"></i>
+                        <p>"The men's group here challenged me to step up as a husband and a father. My home is finally a place of peace."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">DR</div>
+                            <div class="author-info">
+                                <h4>David R.</h4>
+                                <span>Member since 2019</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <i class="fas fa-quote-left"></i>
+                        <p>"I came looking for a church for my kids, but I ended up finding a relationship with God for myself."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">JT</div>
+                            <div class="author-info">
+                                <h4>Jessica T.</h4>
+                                <span>Member since 2023</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Events Section -->
+        <section class="events">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Join Us This Week</h2>
+                </div>
+                <div class="event-card">
+                    <h3>Summer of Hope: Community Revival</h3>
+                    <div class="event-meta">
+                        <i class="far fa-calendar-alt"></i> July 14th - 16th | 7:00 PM | Grace City Main Campus
+                    </div>
+                    <p>Experience three nights of powerful worship, inspiring messages, and breakthrough prayer. Childcare is provided, and a love offering will be taken.</p>
+                    <button class="btn" onclick="alert('Thank you! Your spot for the Summer of Hope Revival has been reserved.')">Reserve My Free Spot</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Email Signup Section -->
+        <section class="signup" id="signup">
+            <div class="container">
+                <div class="signup-grid">
+                    <div class="img-placeholder">[Image: Open Bible and Coffee]</div>
+                    <div class="signup-form-wrapper">
+                        <h2>Need a Little Hope in Your Inbox?</h2>
+                        <p>Sign up today and receive our FREE 5-Day Devotional: <strong>"Finding Peace in the Storm."</strong> Plus, get weekly encouragement delivered straight to you.</p>
+                        <form id="emailForm">
+                            <div class="form-group">
+                                <input type="text" name="first_name" placeholder="First Name" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" name="email" placeholder="Email Address" required>
+                            </div>
+                            <button type="submit" class="btn" style="width: 100%;">Send Me the Free Devotional</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Donation Section -->
+        <section class="donation">
+            <div class="container">
+                <h2>Your Generosity Changes Lives</h2>
+                <p>Every dollar you give goes directly to feeding local families, supporting our global missionaries, and providing a safe place for the broken to heal. You aren't just giving to a church; you are investing in eternity.</p>
+                <a href="#" class="btn" onclick="alert('Redirecting to secure donation portal...')">Give a Gift Today</a>
+            </div>
+        </section>
+
+        <!-- Final CTA Section -->
+        <section class="final-cta">
+            <div class="container">
+                <h2>Ready to Take Your Next Step?</h2>
+                <p>Don't let another Sunday pass you by. Come as you are, and let’s grow together.</p>
+                <a href="#" class="btn btn-outline">Plan My Visit</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-links">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+            <div class="footer-info">
+                <p><strong>Grace City Community</strong></p>
+                <p>1234 Hope Avenue, City, State, Zip</p>
+                <p>Phone: (555) 123-4567 | Email: hello@gracecitycommunity.org</p>
+            </div>
+            <div class="footer-legal">
+                <p>&copy; 2024 Grace City Community. All Rights Reserved. | Privacy Policy</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Minimal JS for form handling -->
+    <script>
+        document.getElementById('emailForm').addEventListener('submit', function(e) {
+            e.preventDefault(); 
+            alert('Welcome to Grace City! Check your inbox for your free devotional.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
